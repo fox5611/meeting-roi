@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MeetingROI — Rate your meetings. Expose your time-wasters.</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">⏱ MeetingROI</a>
+    <div class="nav-links">
+      <a href="#rate">Rate a meeting</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#share">Share</a>
+      <a href="#settings" class="nav-settings">⚙</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-inner">
+    <div class="badge">🔥 The tool your company doesn't want you to use</div>
+    <h1>Rate your meetings.<br/><span class="gradient">Expose your time-wasters.</span></h1>
+    <p class="hero-sub">30 seconds after every meeting, answer one question: <em>"Was I needed?"</em><br/>We'll tell you who's bleeding your company dry.</p>
+    <div class="hero-ctas">
+      <a href="#rate" class="btn-primary">Rate your last meeting →</a>
+      <a href="#dashboard" class="btn-secondary">See the dashboard</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="stat-meetings">0</strong><span>meetings rated</span></div>
+      <div><strong id="stat-hours">0h</strong><span>wasted this week</span></div>
+      <div><strong id="stat-cost">$0</strong><span>burned</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RATE -->
+<section id="rate" class="section">
+  <div class="section-head">
+    <h2>⚡ Rate a meeting</h2>
+    <p>Takes 30 seconds. Your answers stay on your device.</p>
+  </div>
+
+  <form id="rate-form" class="card form-card">
+    <div class="form-row">
+      <label>Meeting title
+        <input type="text" id="f-title" placeholder="e.g. Q2 strategy sync" required />
+      </label>
+      <label>Organizer
+        <input type="text" id="f-organizer" placeholder="e.g. Sarah (VP Product)" required />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>Duration (min)
+        <input type="number" id="f-duration" min="1" max="480" value="30" required />
+      </label>
+      <label># Attendees
+        <input type="number" id="f-attendees" min="1" max="200" value="6" required />
+      </label>
+      <label>Meeting type
+        <select id="f-type">
+          <option>Standup</option>
+          <option selected>Sync / status</option>
+          <option>Decision-making</option>
+          <option>Brainstorm</option>
+          <option>1:1</option>
+          <option>All-hands</option>
+          <option>Interview</option>
+          <option>External / client</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="question">
+      <div class="q-label">Was <em>you</em> needed?</div>
+      <div class="chip-group" data-name="needed">
+        <button type="button" class="chip" data-val="yes">✅ Yes</button>
+        <button type="button" class="chip" data-val="maybe">🤷 Maybe</button>
+        <button type="button" class="chip" data-val="no">❌ No</button>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label">This meeting could have been…</div>
+      <div class="chip-group" data-name="alternative">
+        <button type="button" class="chip" data-val="good">👍 Fine as-is</button>
+        <button type="button" class="chip" data-val="shorter">⏱ Half the length</button>
+        <button type="button" class="chip" data-val="async">📝 An async message</button>
+        <button type="button" class="chip" data-val="skipped">🚫 Skipped entirely</button>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label">Energy cost <span class="hint">(1 = refreshing, 5 = drained my soul)</span></div>
+      <div class="chip-group" data-name="energy">
+        <button type="button" class="chip" data-val="1">1</button>
+        <button type="button" class="chip" data-val="2">2</button>
+        <button type="button" class="chip" data-val="3">3</button>
+        <button type="button" class="chip" data-val="4">4</button>
+        <button type="button" class="chip" data-val="5">5</button>
+      </div>
+    </div>
+
+    <label class="notes-label">Optional note (only you see this)
+      <textarea id="f-notes" rows="2" placeholder="e.g. half the people didn't talk"></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Save rating</button>
+      <button type="button" id="seed-demo" class="btn-ghost">Load demo data</button>
+      <span id="form-msg" class="form-msg"></span>
+    </div>
+  </form>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section">
+  <div class="section-head">
+    <h2>📊 Your meeting dashboard</h2>
+    <p>Live from your ratings. Change time window below.</p>
+    <div class="range-tabs">
+      <button class="range-tab active" data-range="7">Last 7 days</button>
+      <button class="range-tab" data-range="30">Last 30 days</button>
+      <button class="range-tab" data-range="all">All time</button>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-label">Meetings rated</div>
+      <div class="metric-value" id="m-count">0</div>
+      <div class="metric-sub" id="m-count-sub">—</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Hours in meetings</div>
+      <div class="metric-value" id="m-hours">0h</div>
+      <div class="metric-sub" id="m-hours-sub">total attendee-hours</div>
+    </div>
+    <div class="metric-card danger">
+      <div class="metric-label">Money burned 🔥</div>
+      <div class="metric-value" id="m-cost">$0</div>
+      <div class="metric-sub" id="m-cost-sub">on meetings you weren't needed for</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">"Needed" rate</div>
+      <div class="metric-value" id="m-needed">—</div>
+      <div class="metric-sub">of meetings you actually needed to be in</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Avg energy cost</div>
+      <div class="metric-value" id="m-energy">—</div>
+      <div class="metric-sub">1 = refreshing, 5 = draining</div>
+    </div>
+    <div class="metric-card success">
+      <div class="metric-label">Could've been async</div>
+      <div class="metric-value" id="m-async">0%</div>
+      <div class="metric-sub">reclaimable calendar time</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>🕵 Meeting breakdown</h3>
+      <div id="breakdown" class="breakdown"></div>
+    </div>
+
+    <div class="card">
+      <h3>📅 Recent meetings</h3>
+      <div id="recent-list" class="recent-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="section">
+  <div class="section-head">
+    <h2>🏆 Hall of Time-Wasters</h2>
+    <p>Ranked by "wasted-time score" — meetings you weren't needed for × duration × attendees.</p>
+  </div>
+
+  <div class="card leaderboard-card">
+    <div id="leaderboard" class="leaderboard"></div>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section id="share" class="section">
+  <div class="section-head">
+    <h2>📸 Your shareable week-in-review</h2>
+    <p>Screenshot and post. Anonymized — organizer names replaced with initials.</p>
+  </div>
+
+  <div class="share-wrap">
+    <div id="share-card" class="share-card">
+      <div class="share-header">
+        <div class="share-logo">⏱ MeetingROI</div>
+        <div class="share-week" id="share-week">Week in review</div>
+      </div>
+      <div class="share-headline" id="share-headline">Your week, quantified.</div>
+      <div class="share-stats">
+        <div><strong id="s-hours">0h</strong><span>in meetings</span></div>
+        <div><strong id="s-cost">$0</strong><span>burned</span></div>
+        <div><strong id="s-async">0%</strong><span>could've been async</span></div>
+      </div>
+      <div class="share-worst">
+        <div class="share-worst-label">Biggest time-sink</div>
+        <div class="share-worst-name" id="s-worst">—</div>
+      </div>
+      <div class="share-footer">meetingroi.app</div>
+    </div>
+
+    <div class="share-actions">
+      <button id="download-share" class="btn-primary">Download PNG</button>
+      <button id="copy-share-text" class="btn-secondary">Copy caption</button>
+      <p class="hint">Opens as a new tab you can screenshot or save.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="section">
+  <div class="section-head">
+    <h2>⚙ Settings</h2>
+    <p>Tune the cost calculation and manage your data.</p>
+  </div>
+  <div class="card settings-card">
+    <label>Average hourly rate of attendees (USD)
+      <input type="number" id="set-rate" min="1" max="5000" value="75" />
+    </label>
+    <label>Your name / handle (for share card)
+      <input type="text" id="set-name" placeholder="e.g. @rohan" />
+    </label>
+    <div class="settings-actions">
+      <button id="export-csv" class="btn-secondary">Export CSV</button>
+      <button id="wipe-data" class="btn-danger">Delete all data</button>
+    </div>
+    <p class="hint">All data is stored locally in your browser. Nothing is sent anywhere.</p>
+  </div>
+
+  <div class="card roadmap-card">
+    <h3>🚀 Coming soon</h3>
+    <ul class="roadmap">
+      <li>📅 Google Calendar + Outlook sync — auto-pull meetings, ping you after each one</li>
+      <li>💬 Slack bot — 30-second post-mortem delivered to your DMs</li>
+      <li>👥 Team mode — anonymized org-wide leaderboard (opt-in)</li>
+      <li>📧 Weekly email digest — "here's who wasted your week"</li>
+      <li>🤖 AI meeting-killer — suggests which recurring meetings to cancel</li>
+      <li>📉 Trend graphs — track your "needed rate" over time</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>Built as a prototype. Your data never leaves your browser.</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
